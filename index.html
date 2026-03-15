@@ -1,0 +1,1950 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nath Consultancy – IT & Digital Solutions</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Exo+2:wght@300;400;600;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <style>
+      :root {
+        --gold: #ffd700;
+        --gold2: #ffa500;
+        --electric: #00f5ff;
+        --violet: #7b2fff;
+        --deep: #0a0a1a;
+        --navy: #0d0d2b;
+        --card-bg: rgba(255, 255, 255, 0.04);
+        --glass: rgba(255, 255, 255, 0.07);
+        --text: #e8e8ff;
+        --muted: #9090b0;
+      }
+
+      *,
+      *::before,
+      *::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Exo 2", sans-serif;
+        background: var(--deep);
+        color: var(--text);
+        overflow-x: hidden;
+      }
+
+      /* ── STARFIELD ── */
+      #stars {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        background: radial-gradient(
+          ellipse at 20% 20%,
+          #0d0d3b 0%,
+          #0a0a1a 70%
+        );
+      }
+      .star {
+        position: absolute;
+        border-radius: 50%;
+        background: #fff;
+        animation: twinkle var(--d, 3s) ease-in-out infinite;
+        opacity: 0;
+      }
+      @keyframes twinkle {
+        0%,
+        100% {
+          opacity: 0;
+          transform: scale(1);
+        }
+        50% {
+          opacity: var(--o, 0.8);
+          transform: scale(1.4);
+        }
+      }
+
+      /* ── NAV ── */
+      nav {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        z-index: 1000;
+        padding: 0 40px;
+        background: rgba(10, 10, 26, 0.85);
+        backdrop-filter: blur(18px);
+        border-bottom: 1px solid rgba(255, 215, 0, 0.12);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 70px;
+        transition: background 0.3s;
+      }
+      .nav-logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+      }
+      .logo-icon {
+        width: 44px;
+        height: 44px;
+        background: linear-gradient(135deg, var(--gold), var(--gold2));
+        border-radius: 10px;
+        display: grid;
+        place-items: center;
+        font-family: "Orbitron", sans-serif;
+        font-weight: 900;
+        color: #000;
+        font-size: 20px;
+        box-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+      }
+      .logo-text {
+        font-family: "Orbitron", sans-serif;
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--gold);
+        line-height: 1.2;
+      }
+      .logo-sub {
+        font-size: 10px;
+        color: var(--muted);
+        font-family: "Rajdhani", sans-serif;
+        letter-spacing: 3px;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 30px;
+        list-style: none;
+      }
+      .nav-links a {
+        text-decoration: none;
+        color: var(--muted);
+        font-size: 13px;
+        letter-spacing: 1.5px;
+        font-family: "Rajdhani", sans-serif;
+        font-weight: 600;
+        text-transform: uppercase;
+        transition: color 0.3s;
+        position: relative;
+      }
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        bottom: -4px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: var(--gold);
+        transition: width 0.3s;
+      }
+      .nav-links a:hover {
+        color: var(--gold);
+      }
+      .nav-links a:hover::after {
+        width: 100%;
+      }
+
+      .nav-cta {
+        background: linear-gradient(135deg, var(--gold), var(--gold2));
+        color: #000 !important;
+        padding: 8px 22px;
+        border-radius: 30px;
+        font-weight: 700 !important;
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s !important;
+      }
+      .nav-cta:hover {
+        transform: scale(1.05);
+        box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+      }
+      .nav-cta::after {
+        display: none !important;
+      }
+
+      .hamburger {
+        display: none;
+        flex-direction: column;
+        gap: 5px;
+        cursor: pointer;
+      }
+      .hamburger span {
+        width: 25px;
+        height: 2px;
+        background: var(--gold);
+        border-radius: 2px;
+        transition: 0.3s;
+      }
+
+      /* ── HERO ── */
+      .hero {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        position: relative;
+        z-index: 1;
+        padding: 120px 20px 80px;
+      }
+      .hero-content {
+        max-width: 800px;
+      }
+
+      .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        border: 1px solid rgba(255, 215, 0, 0.3);
+        padding: 6px 18px;
+        border-radius: 30px;
+        font-size: 12px;
+        letter-spacing: 3px;
+        color: var(--gold);
+        font-family: "Rajdhani", sans-serif;
+        font-weight: 600;
+        text-transform: uppercase;
+        margin-bottom: 30px;
+        background: rgba(255, 215, 0, 0.05);
+        animation: fadeUp 0.8s ease forwards;
+      }
+      .hero-badge i {
+        color: var(--gold);
+      }
+
+      .hero h1 {
+        font-family: "Orbitron", sans-serif;
+        font-size: clamp(2.8rem, 6vw, 5rem);
+        font-weight: 900;
+        line-height: 1.1;
+        margin-bottom: 20px;
+        animation: fadeUp 0.9s ease 0.1s both;
+      }
+      .hero h1 span {
+        background: linear-gradient(
+          135deg,
+          var(--gold),
+          var(--gold2),
+          var(--electric)
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .hero p {
+        font-size: 1.15rem;
+        color: var(--muted);
+        line-height: 1.8;
+        margin-bottom: 40px;
+        animation: fadeUp 1s ease 0.2s both;
+      }
+
+      .hero-btns {
+        display: flex;
+        gap: 16px;
+        justify-content: center;
+        flex-wrap: wrap;
+        animation: fadeUp 1s ease 0.3s both;
+      }
+      .btn-primary {
+        padding: 14px 36px;
+        border-radius: 50px;
+        background: linear-gradient(135deg, var(--gold), var(--gold2));
+        color: #000;
+        font-weight: 800;
+        font-size: 14px;
+        letter-spacing: 1px;
+        text-decoration: none;
+        transition:
+          transform 0.2s,
+          box-shadow 0.3s;
+        font-family: "Rajdhani", sans-serif;
+      }
+      .btn-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 35px rgba(255, 165, 0, 0.45);
+      }
+
+      .btn-outline {
+        padding: 14px 36px;
+        border-radius: 50px;
+        border: 1.5px solid var(--electric);
+        color: var(--electric);
+        font-weight: 700;
+        font-size: 14px;
+        letter-spacing: 1px;
+        text-decoration: none;
+        transition: all 0.3s;
+        font-family: "Rajdhani", sans-serif;
+      }
+      .btn-outline:hover {
+        background: var(--electric);
+        color: #000;
+        box-shadow: 0 0 25px rgba(0, 245, 255, 0.3);
+      }
+
+      /* floating orbs */
+      .orb {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(60px);
+        pointer-events: none;
+        z-index: 0;
+      }
+      .orb1 {
+        width: 400px;
+        height: 400px;
+        background: rgba(123, 47, 255, 0.2);
+        top: 10%;
+        left: -5%;
+        animation: drift 8s ease-in-out infinite;
+      }
+      .orb2 {
+        width: 300px;
+        height: 300px;
+        background: rgba(255, 215, 0, 0.1);
+        bottom: 10%;
+        right: -5%;
+        animation: drift 10s ease-in-out infinite reverse;
+      }
+      .orb3 {
+        width: 200px;
+        height: 200px;
+        background: rgba(0, 245, 255, 0.1);
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        animation: drift 6s ease-in-out infinite;
+      }
+      @keyframes drift {
+        0%,
+        100% {
+          transform: translate(0, 0);
+        }
+        50% {
+          transform: translate(20px, 20px);
+        }
+      }
+
+      /* stats */
+      .stats {
+        display: flex;
+        justify-content: center;
+        gap: 60px;
+        flex-wrap: wrap;
+        margin-top: 60px;
+        animation: fadeUp 1s ease 0.5s both;
+      }
+      .stat-item {
+        text-align: center;
+      }
+      .stat-num {
+        font-family: "Orbitron", sans-serif;
+        font-size: 2.2rem;
+        font-weight: 900;
+        color: var(--gold);
+      }
+      .stat-label {
+        font-size: 12px;
+        color: var(--muted);
+        letter-spacing: 2px;
+        font-family: "Rajdhani", sans-serif;
+        text-transform: uppercase;
+      }
+
+      /* ── SECTION COMMON ── */
+      section {
+        position: relative;
+        z-index: 1;
+      }
+
+      .section-header {
+        text-align: center;
+        margin-bottom: 60px;
+      }
+      .section-tag {
+        display: inline-block;
+        font-family: "Rajdhani", sans-serif;
+        font-weight: 600;
+        font-size: 12px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: var(--electric);
+        margin-bottom: 14px;
+      }
+      .section-title {
+        font-family: "Orbitron", sans-serif;
+        font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+        font-weight: 900;
+        line-height: 1.2;
+      }
+      .section-title span {
+        color: var(--gold);
+      }
+      .section-desc {
+        color: var(--muted);
+        font-size: 1rem;
+        margin-top: 14px;
+        max-width: 550px;
+        margin-left: auto;
+        margin-right: auto;
+        line-height: 1.8;
+      }
+
+      .divider {
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--gold),
+          transparent
+        );
+        margin: 0 auto;
+        max-width: 200px;
+        margin-bottom: 80px;
+      }
+
+      /* ── SERVICES ── */
+      #services {
+        padding: 100px 40px;
+      }
+
+      .services-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 24px;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .service-card {
+        background: var(--card-bg);
+        border: 1px solid rgba(255, 255, 255, 0.07);
+        border-radius: 20px;
+        padding: 36px 28px;
+        transition:
+          transform 0.3s,
+          box-shadow 0.3s,
+          border-color 0.3s;
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+      }
+      .service-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 20px;
+        background: linear-gradient(
+          135deg,
+          rgba(255, 215, 0, 0.05),
+          rgba(123, 47, 255, 0.05)
+        );
+        opacity: 0;
+        transition: opacity 0.3s;
+      }
+      .service-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 60px rgba(255, 215, 0, 0.12);
+        border-color: rgba(255, 215, 0, 0.3);
+      }
+      .service-card:hover::before {
+        opacity: 1;
+      }
+
+      .service-icon {
+        width: 60px;
+        height: 60px;
+        border-radius: 16px;
+        margin-bottom: 20px;
+        display: grid;
+        place-items: center;
+        font-size: 26px;
+        background: linear-gradient(
+          135deg,
+          rgba(255, 215, 0, 0.15),
+          rgba(255, 165, 0, 0.1)
+        );
+        border: 1px solid rgba(255, 215, 0, 0.2);
+        color: var(--gold);
+        transition: transform 0.3s;
+      }
+      .service-card:hover .service-icon {
+        transform: scale(1.1) rotate(-5deg);
+      }
+
+      .service-icon.blue {
+        background: rgba(0, 245, 255, 0.1);
+        border-color: rgba(0, 245, 255, 0.2);
+        color: var(--electric);
+      }
+      .service-icon.purple {
+        background: rgba(123, 47, 255, 0.15);
+        border-color: rgba(123, 47, 255, 0.3);
+        color: #b06fff;
+      }
+
+      .service-card h3 {
+        font-family: "Rajdhani", sans-serif;
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+      }
+      .service-card p {
+        color: var(--muted);
+        font-size: 0.9rem;
+        line-height: 1.7;
+      }
+
+      .service-tag {
+        display: inline-block;
+        margin-top: 16px;
+        font-size: 11px;
+        letter-spacing: 1px;
+        color: var(--gold);
+        border: 1px solid rgba(255, 215, 0, 0.25);
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-family: "Rajdhani", sans-serif;
+      }
+
+      /* ── COURSES ── */
+      #courses {
+        padding: 100px 40px;
+        background: linear-gradient(
+          180deg,
+          transparent,
+          rgba(123, 47, 255, 0.05),
+          transparent
+        );
+      }
+
+      .courses-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 24px;
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+
+      .course-card {
+        border-radius: 20px;
+        padding: 0;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        transition:
+          transform 0.3s,
+          box-shadow 0.3s;
+        background: var(--card-bg);
+      }
+      .course-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 50px rgba(0, 245, 255, 0.12);
+      }
+
+      .course-header {
+        padding: 28px;
+        position: relative;
+        background: linear-gradient(
+          135deg,
+          rgba(0, 245, 255, 0.1),
+          rgba(123, 47, 255, 0.15)
+        );
+        border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      }
+      .course-badge {
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        background: linear-gradient(135deg, var(--gold), var(--gold2));
+        color: #000;
+        font-size: 10px;
+        font-weight: 800;
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-family: "Rajdhani", sans-serif;
+        letter-spacing: 1px;
+      }
+      .course-icon {
+        font-size: 40px;
+        margin-bottom: 12px;
+      }
+      .course-header h3 {
+        font-family: "Orbitron", sans-serif;
+        font-size: 1rem;
+        font-weight: 700;
+        color: var(--electric);
+      }
+      .course-header p {
+        font-size: 0.8rem;
+        color: var(--muted);
+        margin-top: 4px;
+      }
+
+      .course-body {
+        padding: 20px 28px 28px;
+      }
+      .course-body ul {
+        list-style: none;
+      }
+      .course-body li {
+        font-size: 0.88rem;
+        color: var(--muted);
+        padding: 6px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .course-body li:last-child {
+        border: none;
+      }
+      .course-body li i {
+        color: var(--gold);
+        font-size: 10px;
+      }
+
+      .course-footer {
+        padding: 0 28px 24px;
+      }
+      .enroll-btn {
+        width: 100%;
+        padding: 10px;
+        border-radius: 10px;
+        border: none;
+        cursor: pointer;
+        background: linear-gradient(
+          135deg,
+          rgba(0, 245, 255, 0.15),
+          rgba(123, 47, 255, 0.2)
+        );
+        color: var(--electric);
+        font-weight: 700;
+        font-size: 13px;
+        letter-spacing: 1px;
+        font-family: "Rajdhani", sans-serif;
+        transition: all 0.3s;
+        border: 1px solid rgba(0, 245, 255, 0.2);
+      }
+      .enroll-btn:hover {
+        background: var(--electric);
+        color: #000;
+      }
+
+      /* ── WHY US ── */
+      #why {
+        padding: 100px 40px;
+      }
+
+      .why-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 20px;
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+
+      .why-card {
+        padding: 30px 24px;
+        border-radius: 16px;
+        background: var(--glass);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        text-align: center;
+        transition: transform 0.3s;
+      }
+      .why-card:hover {
+        transform: translateY(-5px);
+      }
+      .why-card .wi {
+        font-size: 2rem;
+        margin-bottom: 14px;
+      }
+      .why-card h4 {
+        font-family: "Rajdhani", sans-serif;
+        font-weight: 700;
+        font-size: 1rem;
+        margin-bottom: 8px;
+        color: var(--gold);
+      }
+      .why-card p {
+        font-size: 0.85rem;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+
+      /* ── DIRECTOR ── */
+      #director {
+        padding: 100px 40px;
+      }
+
+      .director-wrapper {
+        max-width: 900px;
+        margin: 0 auto;
+        background: linear-gradient(
+          135deg,
+          rgba(255, 215, 0, 0.06),
+          rgba(123, 47, 255, 0.08)
+        );
+        border: 1px solid rgba(255, 215, 0, 0.2);
+        border-radius: 28px;
+        padding: 60px 50px;
+        display: flex;
+        align-items: center;
+        gap: 50px;
+        flex-wrap: wrap;
+      }
+
+      .director-avatar {
+        width: 160px;
+        height: 160px;
+        border-radius: 50%;
+        flex-shrink: 0;
+        background: linear-gradient(135deg, var(--gold), var(--violet));
+        display: grid;
+        place-items: center;
+        font-size: 60px;
+        border: 4px solid rgba(255, 215, 0, 0.4);
+        box-shadow: 0 0 40px rgba(255, 215, 0, 0.25);
+      }
+
+      .director-info {
+        flex: 1;
+        min-width: 220px;
+      }
+      .director-role {
+        font-family: "Rajdhani", sans-serif;
+        font-size: 12px;
+        letter-spacing: 3px;
+        color: var(--electric);
+        text-transform: uppercase;
+        margin-bottom: 8px;
+      }
+      .director-name {
+        font-family: "Orbitron", sans-serif;
+        font-size: 1.8rem;
+        font-weight: 900;
+        color: var(--gold);
+        margin-bottom: 16px;
+      }
+      .director-info p {
+        color: var(--muted);
+        line-height: 1.8;
+        font-size: 0.95rem;
+        margin-bottom: 24px;
+      }
+
+      .contact-pills {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 20px;
+        border-radius: 40px;
+        background: rgba(255, 215, 0, 0.08);
+        border: 1px solid rgba(255, 215, 0, 0.3);
+        color: var(--gold);
+        font-weight: 700;
+        font-size: 14px;
+        font-family: "Rajdhani", sans-serif;
+        text-decoration: none;
+        transition: all 0.3s;
+      }
+      .pill:hover {
+        background: var(--gold);
+        color: #000;
+        transform: scale(1.05);
+      }
+
+      /* ── CONTACT ── */
+      #contact {
+        padding: 100px 40px;
+        background: linear-gradient(
+          180deg,
+          transparent,
+          rgba(0, 245, 255, 0.03),
+          transparent
+        );
+      }
+
+      .contact-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+        max-width: 1000px;
+        margin: 0 auto;
+      }
+
+      .contact-info {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .info-card {
+        background: var(--card-bg);
+        border: 1px solid rgba(255, 255, 255, 0.07);
+        border-radius: 16px;
+        padding: 24px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        transition: border-color 0.3s;
+      }
+      .info-card:hover {
+        border-color: rgba(255, 215, 0, 0.3);
+      }
+      .info-icon {
+        font-size: 1.5rem;
+        color: var(--gold);
+        width: 48px;
+        height: 48px;
+        display: grid;
+        place-items: center;
+        background: rgba(255, 215, 0, 0.08);
+        border-radius: 12px;
+      }
+      .info-card h5 {
+        font-family: "Rajdhani", sans-serif;
+        font-weight: 600;
+        font-size: 11px;
+        letter-spacing: 2px;
+        color: var(--muted);
+        text-transform: uppercase;
+      }
+      .info-card p {
+        color: var(--text);
+        font-weight: 600;
+        margin-top: 4px;
+      }
+
+      .contact-form {
+        background: var(--card-bg);
+        border: 1px solid rgba(255, 255, 255, 0.07);
+        border-radius: 20px;
+        padding: 36px;
+      }
+      .contact-form h3 {
+        font-family: "Rajdhani", sans-serif;
+        font-size: 1.4rem;
+        font-weight: 700;
+        margin-bottom: 24px;
+        color: var(--gold);
+      }
+
+      .form-group {
+        margin-bottom: 18px;
+      }
+      .form-group label {
+        display: block;
+        font-size: 12px;
+        letter-spacing: 1.5px;
+        color: var(--muted);
+        text-transform: uppercase;
+        font-family: "Rajdhani", sans-serif;
+        margin-bottom: 8px;
+      }
+      .form-group input,
+      .form-group textarea,
+      .form-group select {
+        width: 100%;
+        padding: 12px 16px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: var(--text);
+        font-family: "Exo 2", sans-serif;
+        font-size: 0.9rem;
+        outline: none;
+        transition: border-color 0.3s;
+      }
+      .form-group input:focus,
+      .form-group textarea:focus,
+      .form-group select:focus {
+        border-color: var(--gold);
+      }
+      .form-group textarea {
+        resize: vertical;
+        min-height: 100px;
+      }
+      .form-group select option {
+        background: var(--navy);
+      }
+
+      .submit-btn {
+        width: 100%;
+        padding: 14px;
+        border-radius: 10px;
+        border: none;
+        cursor: pointer;
+        background: linear-gradient(135deg, var(--gold), var(--gold2));
+        color: #000;
+        font-family: "Rajdhani", sans-serif;
+        font-weight: 800;
+        font-size: 15px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        transition:
+          transform 0.2s,
+          box-shadow 0.3s;
+      }
+      .submit-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px rgba(255, 165, 0, 0.4);
+      }
+
+      /* ── FOOTER ── */
+      footer {
+        padding: 50px 40px 30px;
+        border-top: 1px solid rgba(255, 215, 0, 0.1);
+        text-align: center;
+      }
+      .footer-logo {
+        font-family: "Orbitron", sans-serif;
+        font-size: 1.4rem;
+        font-weight: 900;
+        color: var(--gold);
+        margin-bottom: 16px;
+      }
+      .footer-links {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        flex-wrap: wrap;
+        margin: 20px 0;
+      }
+      .footer-links a {
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 13px;
+        font-family: "Rajdhani", sans-serif;
+        transition: color 0.2s;
+      }
+      .footer-links a:hover {
+        color: var(--gold);
+      }
+      .footer-copy {
+        color: var(--muted);
+        font-size: 12px;
+        margin-top: 20px;
+      }
+      .footer-social {
+        display: flex;
+        justify-content: center;
+        gap: 16px;
+        margin: 20px 0;
+      }
+      .social-btn {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        display: grid;
+        place-items: center;
+        background: var(--glass);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: var(--muted);
+        text-decoration: none;
+        transition: all 0.3s;
+        font-size: 15px;
+      }
+      .social-btn:hover {
+        background: var(--gold);
+        color: #000;
+        transform: scale(1.1);
+      }
+
+      /* ── ANIMATIONS ── */
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(40px);
+        transition:
+          opacity 0.7s ease,
+          transform 0.7s ease;
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* ── SCROLL TOP ── */
+      #scrollTop {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        z-index: 999;
+        width: 46px;
+        height: 46px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, var(--gold), var(--gold2));
+        color: #000;
+        border: none;
+        cursor: pointer;
+        font-size: 18px;
+        display: none;
+        place-items: center;
+        box-shadow: 0 5px 20px rgba(255, 165, 0, 0.4);
+        transition: transform 0.2s;
+      }
+      #scrollTop:hover {
+        transform: scale(1.1);
+      }
+
+      /* ── TICKER ── */
+      .ticker-wrap {
+        overflow: hidden;
+        background: linear-gradient(
+          135deg,
+          rgba(255, 215, 0, 0.08),
+          rgba(123, 47, 255, 0.08)
+        );
+        border-top: 1px solid rgba(255, 215, 0, 0.15);
+        border-bottom: 1px solid rgba(255, 215, 0, 0.15);
+        padding: 10px 0;
+      }
+      .ticker {
+        display: flex;
+        animation: ticker 30s linear infinite;
+        white-space: nowrap;
+        width: max-content;
+      }
+      .ticker-item {
+        font-family: "Rajdhani", sans-serif;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--gold);
+        letter-spacing: 2px;
+        padding: 0 50px;
+      }
+      .ticker-item i {
+        margin-right: 8px;
+        color: var(--electric);
+      }
+      @keyframes ticker {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(-50%);
+        }
+      }
+
+      /* ── RESPONSIVE ── */
+      @media (max-width: 900px) {
+        .nav-links {
+          display: none;
+          flex-direction: column;
+          position: absolute;
+          top: 70px;
+          left: 0;
+          width: 100%;
+          background: rgba(10, 10, 26, 0.97);
+          padding: 20px;
+          gap: 20px;
+        }
+        .nav-links.open {
+          display: flex;
+        }
+        .hamburger {
+          display: flex;
+        }
+        .contact-grid {
+          grid-template-columns: 1fr;
+        }
+        .director-wrapper {
+          flex-direction: column;
+          text-align: center;
+          padding: 40px 30px;
+        }
+        nav {
+          padding: 0 20px;
+        }
+        #services,
+        #courses,
+        #why,
+        #director,
+        #contact {
+          padding: 70px 20px;
+        }
+      }
+
+      /* ── PULSE RING ── */
+      .pulse-ring {
+        display: inline-block;
+        position: relative;
+      }
+      .pulse-ring::before,
+      .pulse-ring::after {
+        content: "";
+        position: absolute;
+        inset: -4px;
+        border-radius: 50%;
+        border: 2px solid rgba(255, 215, 0, 0.4);
+        animation: pulse-anim 2s ease-out infinite;
+      }
+      .pulse-ring::after {
+        animation-delay: 1s;
+      }
+      @keyframes pulse-anim {
+        0% {
+          transform: scale(1);
+          opacity: 1;
+        }
+        100% {
+          transform: scale(1.5);
+          opacity: 0;
+        }
+      }
+
+      /* counter animation */
+      .counter {
+        display: inline-block;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Stars bg -->
+    <div id="stars"></div>
+
+    <!-- NAV -->
+    <nav id="navbar">
+      <a href="#" class="nav-logo">
+        <div class="logo-icon">N</div>
+        <div>
+          <div class="logo-text">NATH</div>
+          <div class="logo-sub">Consultancy</div>
+        </div>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#courses">Courses</a></li>
+        <li><a href="#why">Why Us</a></li>
+        <li><a href="#director">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="tel:9229297185" class="nav-cta">📞 Call Now</a></li>
+      </ul>
+      <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="orb orb1"></div>
+      <div class="orb orb2"></div>
+      <div class="orb orb3"></div>
+      <div class="hero-content">
+        <div class="hero-badge">
+          <i class="fas fa-rocket"></i> Empowering Digital & Educational Growth
+        </div>
+        <h1>Your Success<br />Starts at <span>Nath Consultancy</span></h1>
+        <p>
+          Premier IT Services, Digital Marketing Solutions & Professional
+          Computer Courses — all under one roof. Transform your business and
+          career with expert guidance.
+        </p>
+        <div class="hero-btns">
+          <a href="#services" class="btn-primary">Explore Services</a>
+          <a href="#courses" class="btn-outline">View Courses</a>
+        </div>
+        <div class="stats">
+          <div class="stat-item">
+            <div class="stat-num">
+              <span class="counter" data-target="500">0</span>+
+            </div>
+            <div class="stat-label">Happy Clients</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">
+              <span class="counter" data-target="8">0</span>+
+            </div>
+            <div class="stat-label">Years Experience</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">
+              <span class="counter" data-target="15">0</span>+
+            </div>
+            <div class="stat-label">IT Services</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">
+              <span class="counter" data-target="1000">0</span>+
+            </div>
+            <div class="stat-label">Students Trained</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TICKER -->
+    <div class="ticker-wrap">
+      <div class="ticker">
+        <span class="ticker-item"
+          ><i class="fas fa-star"></i> Website Development</span
+        >
+        <span class="ticker-item"
+          ><i class="fas fa-star"></i> SEO & Google Ads</span
+        >
+        <span class="ticker-item"
+          ><i class="fas fa-star"></i> Social Media Marketing</span
+        >
+        <span class="ticker-item"
+          ><i class="fas fa-star"></i> Bulk Messaging & RCS</span
+        >
+        <span class="ticker-item"
+          ><i class="fas fa-star"></i> IVR Solutions</span
+        >
+        <span class="ticker-item"
+          ><i class="fas fa-star"></i> Pay-Per-Click Advertising</span
+        >
+        <span class="ticker-item"><i class="fas fa-star"></i> Meta Ads</span>
+        <span class="ticker-item"
+          ><i class="fas fa-star"></i> DCA | ADCA | PGDCA Courses</span
+        >
+        <span class="ticker-item"
+          ><i class="fas fa-star"></i> Typing & English Spoken</span
+        >
+        <!-- duplicate for seamless loop -->
+        <span class="ticker-item"
+          ><i class="fas fa-star"></i> Website Development</span
+        >
+        <span class="ticker-item"
+          ><i class="fas fa-star"></i> SEO & Google Ads</span
+        >
+        <span class="ticker-item"
+          ><i class="fas fa-star"></i> Social Media Marketing</span
+        >
+        <span class="ticker-item"
+          ><i class="fas fa-star"></i> Bulk Messaging & RCS</span
+        >
+        <span class="ticker-item"
+          ><i class="fas fa-star"></i> IVR Solutions</span
+        >
+        <span class="ticker-item"
+          ><i class="fas fa-star"></i> Pay-Per-Click Advertising</span
+        >
+        <span class="ticker-item"><i class="fas fa-star"></i> Meta Ads</span>
+        <span class="ticker-item"
+          ><i class="fas fa-star"></i> DCA | ADCA | PGDCA Courses</span
+        >
+        <span class="ticker-item"
+          ><i class="fas fa-star"></i> Typing & English Spoken</span
+        >
+      </div>
+    </div>
+
+    <!-- SERVICES -->
+    <section id="services">
+      <div class="section-header reveal">
+        <div class="section-tag">What We Offer</div>
+        <h2 class="section-title">Our <span>IT & Digital</span> Services</h2>
+        <p class="section-desc">
+          From web development to full-scale digital marketing — we power your
+          business growth with cutting-edge solutions.
+        </p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card reveal">
+          <div class="service-icon"><i class="fas fa-code"></i></div>
+          <h3>Website Development</h3>
+          <p>
+            Professional, responsive websites that drive results. From landing
+            pages to full e-commerce platforms built with modern tech.
+          </p>
+          <span class="service-tag">Web & E-Commerce</span>
+        </div>
+
+        <div class="service-card reveal">
+          <div class="service-icon blue"><i class="fas fa-search"></i></div>
+          <h3>SEO & Google Ads</h3>
+          <p>
+            Dominate search rankings and generate qualified leads with expertly
+            managed SEO strategies and Google Ads campaigns.
+          </p>
+          <span
+            class="service-tag"
+            style="color: var(--electric); border-color: rgba(0, 245, 255, 0.3)"
+            >Search Marketing</span
+          >
+        </div>
+
+        <div class="service-card reveal">
+          <div class="service-icon purple"><i class="fab fa-meta"></i></div>
+          <h3>Meta Ads</h3>
+          <p>
+            Hyper-targeted Facebook & Instagram advertising campaigns that
+            convert audiences into loyal customers at scale.
+          </p>
+          <span
+            class="service-tag"
+            style="color: #b06fff; border-color: rgba(123, 47, 255, 0.3)"
+            >Social Ads</span
+          >
+        </div>
+
+        <div class="service-card reveal">
+          <div class="service-icon"><i class="fas fa-share-alt"></i></div>
+          <h3>Social Media Marketing</h3>
+          <p>
+            Build a powerful brand presence across all social platforms with
+            engaging content, growth strategies, and community management.
+          </p>
+          <span class="service-tag">Brand Growth</span>
+        </div>
+
+        <div class="service-card reveal">
+          <div class="service-icon blue">
+            <i class="fas fa-comment-dots"></i>
+          </div>
+          <h3>Bulk Messaging & RCS</h3>
+          <p>
+            Reach thousands of customers instantly via bulk SMS, WhatsApp
+            Business, and next-generation RCS messaging campaigns.
+          </p>
+          <span
+            class="service-tag"
+            style="color: var(--electric); border-color: rgba(0, 245, 255, 0.3)"
+            >Mass Outreach</span
+          >
+        </div>
+
+        <div class="service-card reveal">
+          <div class="service-icon purple">
+            <i class="fas fa-phone-volume"></i>
+          </div>
+          <h3>IVR Solutions</h3>
+          <p>
+            Automate your customer calls with professional Interactive Voice
+            Response systems — enhance service while cutting costs.
+          </p>
+          <span
+            class="service-tag"
+            style="color: #b06fff; border-color: rgba(123, 47, 255, 0.3)"
+            >Call Automation</span
+          >
+        </div>
+
+        <div class="service-card reveal">
+          <div class="service-icon"><i class="fas fa-mouse-pointer"></i></div>
+          <h3>Pay-Per-Click Advertising</h3>
+          <p>
+            Maximize ROI with data-driven PPC campaigns across Google, Bing, and
+            display networks with precise audience targeting.
+          </p>
+          <span class="service-tag">Performance Ads</span>
+        </div>
+
+        <div class="service-card reveal">
+          <div class="service-icon blue">
+            <i class="fas fa-paint-brush"></i>
+          </div>
+          <h3>Website Design</h3>
+          <p>
+            Beautiful, user-centric UI/UX designs that captivate visitors and
+            convert them into customers with intuitive layouts.
+          </p>
+          <span
+            class="service-tag"
+            style="color: var(--electric); border-color: rgba(0, 245, 255, 0.3)"
+            >UI/UX Design</span
+          >
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- COURSES -->
+    <section id="courses">
+      <div class="section-header reveal">
+        <div class="section-tag">Education & Training</div>
+        <h2 class="section-title">Computer <span>Courses</span></h2>
+        <p class="section-desc">
+          Government-recognized computer education programs designed to give you
+          a career edge in the digital world.
+        </p>
+      </div>
+      <div class="courses-grid">
+        <div class="course-card reveal">
+          <div class="course-header">
+            <div class="course-badge">POPULAR</div>
+            <div class="course-icon">💻</div>
+            <h3>DCA</h3>
+            <p>Diploma in Computer Applications</p>
+          </div>
+          <div class="course-body">
+            <ul>
+              <li><i class="fas fa-circle"></i> MS Office Suite</li>
+              <li><i class="fas fa-circle"></i> Internet & Email</li>
+              <li><i class="fas fa-circle"></i> Basic Accounting</li>
+              <li><i class="fas fa-circle"></i> Tally ERP</li>
+              <li><i class="fas fa-circle"></i> Certificate on Completion</li>
+            </ul>
+          </div>
+          <div class="course-footer">
+            <button class="enroll-btn" onclick="scrollToContact()">
+              Enroll Now →
+            </button>
+          </div>
+        </div>
+
+        <div class="course-card reveal">
+          <div class="course-header">
+            <div class="course-badge">ADVANCED</div>
+            <div class="course-icon">🎓</div>
+            <h3>ADCA</h3>
+            <p>Advanced Diploma in Computer Applications</p>
+          </div>
+          <div class="course-body">
+            <ul>
+              <li><i class="fas fa-circle"></i> All DCA Modules</li>
+              <li><i class="fas fa-circle"></i> Programming Basics</li>
+              <li><i class="fas fa-circle"></i> Database Management</li>
+              <li><i class="fas fa-circle"></i> Web Designing</li>
+              <li><i class="fas fa-circle"></i> Advanced Certification</li>
+            </ul>
+          </div>
+          <div class="course-footer">
+            <button class="enroll-btn" onclick="scrollToContact()">
+              Enroll Now →
+            </button>
+          </div>
+        </div>
+
+        <div class="course-card reveal">
+          <div class="course-header">
+            <div class="course-badge">PG LEVEL</div>
+            <div class="course-icon">🏆</div>
+            <h3>PGDCA</h3>
+            <p>PG Diploma in Computer Applications</p>
+          </div>
+          <div class="course-body">
+            <ul>
+              <li><i class="fas fa-circle"></i> Advanced Programming</li>
+              <li><i class="fas fa-circle"></i> Software Engineering</li>
+              <li><i class="fas fa-circle"></i> Project Management</li>
+              <li><i class="fas fa-circle"></i> Networking Basics</li>
+              <li><i class="fas fa-circle"></i> Post-Graduate Certificate</li>
+            </ul>
+          </div>
+          <div class="course-footer">
+            <button class="enroll-btn" onclick="scrollToContact()">
+              Enroll Now →
+            </button>
+          </div>
+        </div>
+
+        <div class="course-card reveal">
+          <div class="course-header">
+            <div class="course-badge">SKILL</div>
+            <div class="course-icon">⌨️</div>
+            <h3>Typing</h3>
+            <p>Hindi & English Typing Course</p>
+          </div>
+          <div class="course-body">
+            <ul>
+              <li><i class="fas fa-circle"></i> Hindi Typing (Kruti Dev)</li>
+              <li><i class="fas fa-circle"></i> English Typing</li>
+              <li><i class="fas fa-circle"></i> Speed Building</li>
+              <li><i class="fas fa-circle"></i> Government Exam Prep</li>
+              <li><i class="fas fa-circle"></i> Practice Tests</li>
+            </ul>
+          </div>
+          <div class="course-footer">
+            <button class="enroll-btn" onclick="scrollToContact()">
+              Enroll Now →
+            </button>
+          </div>
+        </div>
+
+        <div class="course-card reveal">
+          <div class="course-header">
+            <div class="course-badge">SPOKEN</div>
+            <div class="course-icon">🗣️</div>
+            <h3>English Speaking</h3>
+            <p>Spoken English Communication Course</p>
+          </div>
+          <div class="course-body">
+            <ul>
+              <li><i class="fas fa-circle"></i> Grammar Fundamentals</li>
+              <li><i class="fas fa-circle"></i> Conversational English</li>
+              <li><i class="fas fa-circle"></i> Public Speaking</li>
+              <li><i class="fas fa-circle"></i> Interview Preparation</li>
+              <li><i class="fas fa-circle"></i> Personality Development</li>
+            </ul>
+          </div>
+          <div class="course-footer">
+            <button class="enroll-btn" onclick="scrollToContact()">
+              Enroll Now →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- WHY US -->
+    <section id="why">
+      <div class="section-header reveal">
+        <div class="section-tag">Our Edge</div>
+        <h2 class="section-title">Why Choose <span>Nath Consultancy?</span></h2>
+      </div>
+      <div class="why-grid">
+        <div class="why-card reveal">
+          <div class="wi">🎯</div>
+          <h4>Results-Driven</h4>
+          <p>
+            Every strategy is built around measurable outcomes — more leads,
+            more sales, more growth for you.
+          </p>
+        </div>
+        <div class="why-card reveal">
+          <div class="wi">👨‍💻</div>
+          <h4>Expert Team</h4>
+          <p>
+            Experienced IT professionals and certified educators dedicated to
+            your success.
+          </p>
+        </div>
+        <div class="why-card reveal">
+          <div class="wi">💡</div>
+          <h4>All-in-One</h4>
+          <p>
+            IT services, digital marketing, and computer education — everything
+            in one trusted place.
+          </p>
+        </div>
+        <div class="why-card reveal">
+          <div class="wi">🤝</div>
+          <h4>Personal Support</h4>
+          <p>
+            Direct access to experts. No bots, no call centers — real people who
+            care about your growth.
+          </p>
+        </div>
+        <div class="why-card reveal">
+          <div class="wi">💰</div>
+          <h4>Affordable Pricing</h4>
+          <p>
+            Premium services at competitive rates with flexible payment options
+            for all budgets.
+          </p>
+        </div>
+        <div class="why-card reveal">
+          <div class="wi">🏅</div>
+          <h4>Certified & Trusted</h4>
+          <p>
+            Recognised certifications, proven track record, and a growing
+            community of 1000+ success stories.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- DIRECTOR -->
+    <section id="director">
+      <div class="section-header reveal">
+        <div class="section-tag">Leadership</div>
+        <h2 class="section-title">Meet Our <span>Director</span></h2>
+      </div>
+      <div class="director-wrapper reveal">
+        <div class="pulse-ring">
+          <div class="director-avatar">👨‍💼</div>
+        </div>
+        <div class="director-info">
+          <div class="director-role">Founder & Director</div>
+          <div class="director-name">Shyamnath Kumar</div>
+          <p>
+            With years of expertise in IT consulting, digital marketing, and
+            computer education, Shyamnath Kumar has built Nath Consultancy into
+            a trusted name. His vision is simple — empower every business and
+            student with the digital tools they need to thrive in a competitive
+            world.
+          </p>
+          <div class="contact-pills">
+            <a href="tel:9229297185" class="pill"
+              ><i class="fas fa-phone"></i> 9229297185</a
+            >
+            <a
+              href="https://wa.me/919229297185"
+              target="_blank"
+              class="pill"
+              style="
+                color: var(--electric);
+                border-color: rgba(0, 245, 255, 0.3);
+                background: rgba(0, 245, 255, 0.06);
+              "
+              ><i class="fab fa-whatsapp"></i> WhatsApp</a
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="section-header reveal">
+        <div class="section-tag">Get In Touch</div>
+        <h2 class="section-title">Contact <span>Us Today</span></h2>
+        <p class="section-desc">
+          Ready to transform your business or start your learning journey? We're
+          just a call away.
+        </p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info reveal">
+          <div class="info-card">
+            <div class="info-icon"><i class="fas fa-phone"></i></div>
+            <div>
+              <h5>Phone / WhatsApp</h5>
+              <p>9229297185</p>
+            </div>
+          </div>
+          <div class="info-card">
+            <div class="info-icon"><i class="fas fa-user-tie"></i></div>
+            <div>
+              <h5>Director</h5>
+              <p>Shyamnath Kumar</p>
+            </div>
+          </div>
+          <div class="info-card">
+            <div class="info-icon"><i class="fas fa-briefcase"></i></div>
+            <div>
+              <h5>Our Services</h5>
+              <p>IT Services · Digital Marketing · Computer Education</p>
+            </div>
+          </div>
+          <div class="info-card">
+            <div class="info-icon"><i class="fas fa-clock"></i></div>
+            <div>
+              <h5>Working Hours</h5>
+              <p>Mon – Sat: 9:00 AM – 7:00 PM</p>
+            </div>
+          </div>
+          <div class="info-card">
+            <div class="info-icon"><i class="fas fa-clock"></i></div>
+            <div>
+              <h5>Adress</h5>
+              <p>Near Ram janki mandir, Hariwatika Chowk, Bettiah 845438</p>
+            </div>
+          </div>
+          <a
+            href="tel:9229297185"
+            class="btn-primary"
+            style="text-align: center; margin-top: 10px; display: block"
+          >
+            📞 Call Now — 9229297185
+          </a>
+        </div>
+
+        <div class="contact-form reveal">
+          <h3>Send Us a Message</h3>
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" placeholder="Enter your full name" id="fname" />
+          </div>
+          <div class="form-group">
+            <label>Mobile Number</label>
+            <input
+              type="tel"
+              placeholder="Enter your mobile number"
+              id="fphone"
+            />
+          </div>
+          <div class="form-group">
+            <label>I'm Interested In</label>
+            <select id="fservice">
+              <option value="">Select a service or course…</option>
+              <optgroup label="IT Services">
+                <option>Website Development</option>
+                <option>SEO & Google Ads</option>
+                <option>Meta Ads</option>
+                <option>Social Media Marketing</option>
+                <option>Bulk Messaging & RCS</option>
+                <option>IVR Solutions</option>
+                <option>Pay-Per-Click Advertising</option>
+              </optgroup>
+              <optgroup label="Computer Courses">
+                <option>DCA Course</option>
+                <option>ADCA Course</option>
+                <option>PGDCA Course</option>
+                <option>Typing Course</option>
+                <option>English Spoken Course</option>
+              </optgroup>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea
+              placeholder="Tell us more about your requirements…"
+              id="fmsg"
+            ></textarea>
+          </div>
+          <button class="submit-btn" onclick="submitForm()">
+            Send Message ✈
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOCATION MAP -->
+    <section
+      id="location"
+      style="padding: 80px 40px 60px; position: relative; z-index: 1"
+    >
+      <div class="section-header reveal">
+        <div class="section-tag">Find Us</div>
+        <h2 class="section-title">Our <span>Location</span></h2>
+        <p class="section-desc">
+          Visit us at our office — we'd love to meet you in person!
+        </p>
+      </div>
+      <div
+        class="reveal"
+        style="
+          max-width: 1000px;
+          margin: 0 auto;
+          border-radius: 24px;
+          overflow: hidden;
+          border: 1px solid rgba(255, 215, 0, 0.2);
+          box-shadow: 0 20px 60px rgba(255, 215, 0, 0.08);
+          position: relative;
+        "
+      >
+        <div
+          style="
+            background: linear-gradient(
+              135deg,
+              rgba(255, 215, 0, 0.08),
+              rgba(123, 47, 255, 0.1)
+            );
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.15);
+          "
+        >
+          <span style="font-size: 1.3rem">📍</span>
+          <div>
+            <div
+              style="
+                font-family: &quot;Orbitron&quot;, sans-serif;
+                font-size: 0.85rem;
+                color: var(--gold);
+                font-weight: 700;
+              "
+            >
+              NATH CONSULTANCY
+            </div>
+            <div
+              style="
+                font-size: 12px;
+                color: var(--muted);
+                font-family: &quot;Rajdhani&quot;, sans-serif;
+                letter-spacing: 1px;
+              "
+            >
+              Visit Our Office
+            </div>
+          </div>
+          <a
+            href="https://maps.google.com/?q=26.802140185895638,84.52670896885746"
+            target="_blank"
+            style="
+              margin-left: auto;
+              padding: 8px 18px;
+              background: linear-gradient(135deg, var(--gold), var(--gold2));
+              color: #000;
+              border-radius: 30px;
+              font-family: &quot;Rajdhani&quot;, sans-serif;
+              font-weight: 800;
+              font-size: 12px;
+              letter-spacing: 1px;
+              text-decoration: none;
+              transition: transform 0.2s;
+            "
+            onmouseover="this.style.transform = 'scale(1.05)'"
+            onmouseout="this.style.transform = 'scale(1)'"
+          >
+            🗺 Get Directions
+          </a>
+        </div>
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d995.7253309478892!2d84.52670896885746!3d26.802140185895638!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e1!3m2!1sen!2sin!4v1773550361582!5m2!1sen!2sin"
+          width="100%"
+          height="420"
+          style="border: 0; display: block"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        >
+        </iframe>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-logo">NATH CONSULTANCY</div>
+      <p style="color: var(--muted); font-size: 13px">
+        Your All-in-One IT & Education Partner
+      </p>
+      <div class="footer-links">
+        <a href="#services">Services</a>
+        <a href="#courses">Courses</a>
+        <a href="#why">Why Us</a>
+        <a href="#director">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="footer-social">
+        <a href="https://wa.me/919229297185" class="social-btn" target="_blank"
+          ><i class="fab fa-whatsapp"></i
+        ></a>
+        <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="social-btn"><i class="fab fa-youtube"></i></a>
+      </div>
+      <div class="footer-copy">
+        © 2025 Nath Consultancy | Director: Shyamnath Kumar | 📞 9229297185
+      </div>
+    </footer>
+
+    <button
+      id="scrollTop"
+      onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+    >
+      <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <script>
+      // ── STARS ──
+      const starsEl = document.getElementById("stars");
+      for (let i = 0; i < 120; i++) {
+        const s = document.createElement("div");
+        s.className = "star";
+        const sz = Math.random() * 2.5 + 0.5;
+        s.style.cssText = `
+      width:${sz}px;height:${sz}px;
+      top:${Math.random() * 100}%;left:${Math.random() * 100}%;
+      --d:${2 + Math.random() * 5}s;--o:${0.4 + Math.random() * 0.6};
+      animation-delay:${Math.random() * 5}s;
+    `;
+        starsEl.appendChild(s);
+      }
+
+      // ── HAMBURGER ──
+      function toggleMenu() {
+        document.getElementById("navLinks").classList.toggle("open");
+      }
+      document.querySelectorAll(".nav-links a").forEach((a) => {
+        a.addEventListener("click", () =>
+          document.getElementById("navLinks").classList.remove("open"),
+        );
+      });
+
+      // ── REVEAL ON SCROLL ──
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e, i) => {
+            if (e.isIntersecting) {
+              setTimeout(() => e.target.classList.add("visible"), i * 80);
+            }
+          });
+        },
+        { threshold: 0.12 },
+      );
+      document
+        .querySelectorAll(".reveal")
+        .forEach((el) => observer.observe(el));
+
+      // ── SCROLL TOP ──
+      const scrollBtn = document.getElementById("scrollTop");
+      window.addEventListener("scroll", () => {
+        scrollBtn.style.display = window.scrollY > 400 ? "grid" : "none";
+      });
+
+      // ── COUNTER ANIMATION ──
+      function animateCounters() {
+        document.querySelectorAll(".counter").forEach((el) => {
+          const target = parseInt(el.dataset.target);
+          let current = 0;
+          const step = Math.ceil(target / 60);
+          const timer = setInterval(() => {
+            current = Math.min(current + step, target);
+            el.textContent = current;
+            if (current >= target) clearInterval(timer);
+          }, 25);
+        });
+      }
+      const heroObserver = new IntersectionObserver(
+        (entries) => {
+          if (entries[0].isIntersecting) {
+            animateCounters();
+            heroObserver.disconnect();
+          }
+        },
+        { threshold: 0.5 },
+      );
+      heroObserver.observe(document.querySelector(".stats"));
+
+      // ── SCROLL TO CONTACT ──
+      function scrollToContact() {
+        document
+          .getElementById("contact")
+          .scrollIntoView({ behavior: "smooth" });
+      }
+
+      // ── FORM SUBMIT ──
+      function submitForm() {
+        const name = document.getElementById("fname").value.trim();
+        const phone = document.getElementById("fphone").value.trim();
+        const service = document.getElementById("fservice").value;
+        const msg = document.getElementById("fmsg").value.trim();
+        if (!name || !phone) {
+          alert("Please fill in your name and mobile number.");
+          return;
+        }
+        const text = encodeURIComponent(
+          `Hi! I'm ${name}.\nPhone: ${phone}\nInterested in: ${service || "General Enquiry"}\n${msg ? "Message: " + msg : ""}`,
+        );
+        window.open(`https://wa.me/919229297185?text=${text}`, "_blank");
+      }
+
+      // ── NAV SCROLL STYLE ──
+      window.addEventListener("scroll", () => {
+        document.getElementById("navbar").style.background =
+          window.scrollY > 60 ? "rgba(10,10,26,0.98)" : "rgba(10,10,26,0.85)";
+      });
+    </script>
+  </body>
+</html>
